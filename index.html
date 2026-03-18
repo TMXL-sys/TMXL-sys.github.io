@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Proxy List</title>
+
+  <link rel="stylesheet" href="./styles/styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>Public Proxy List</h1>
+        <p>An interactive, automatically updated list of active proxies.</p>
+      </div>
+      <button id="darkModeToggle" class="dark-toggle" title="Toggle dark mode">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="filter-group">
+        <label for="searchIP">Search IP</label>
+        <input type="text" id="searchIP" placeholder="e.g. 104.222 or 23.237.210.82"/>
+      </div>
+
+      <div class="filter-group">
+        <label for="countryFilter">Country</label>
+        <select id="countryFilter">
+          <option value="">All Countries</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="protocolFilter">Protocol</label>
+        <select id="protocolFilter">
+          <option value="">All Protocols</option>
+          <option value="HTTP">HTTP</option>
+          <option value="HTTPS">HTTPS</option>
+          <option value="SOCKS4">SOCKS4</option>
+          <option value="SOCKS5">SOCKS5</option>
+          <option value="CONNECT">CONNECT</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="speedFilter">Speed</label>
+        <select id="speedFilter">
+          <option value="">All Speeds</option>
+          <option value="Excellent (0-100ms)">Excellent (0-100ms)</option>
+          <option value="Good (100-200ms)">Good (100-200ms)</option>
+          <option value="Medium (200-500ms)">Medium (200-500ms)</option>
+          <option value="Poor (500-1000ms)">Poor (500-1000ms)</option>
+          <option value="Unusable (1000ms+)">Unusable (1000ms+)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label><input type="checkbox" id="showInactive"/> Show Inactive</label>
+      </div>
+
+      <div class="filter-group">
+        <button id="downloadTxt">⬇ Download TXT</button>
+        <button id="downloadCsv">⬇ Download CSV</button>
+      </div>
+    </section>
+
+    <section class="proxy-table-container">
+      <div id="loadingSpinner" class="loading-spinner" style="display:none;"></div>
+
+      <table class="proxy-table">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th data-sort="ip">IP:Port</th>
+            <th data-sort="protocol">Protocol</th>
+            <th data-sort="country">Country</th>
+            <th data-sort="latency_ms" class="sort-asc">Latency (ms)</th>
+            <th>Status</th>
+            <th>Copy</th>
+          </tr>
+        </thead>
+        <tbody id="proxy-list">
+          <tr><td colspan="7" class="loading-message">Loading proxies...</td></tr>
+        </tbody>
+      </table>
+
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    <p class="last-updated" id="last-updated"></p>
+  </main>
+
+  <script src="./scripts/proxyLogic.js"></script>
+</body>
+</html>
